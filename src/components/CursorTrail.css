@@ -11,7 +11,7 @@
   transform: translate(-50%, -50%);
   image-rendering: pixelated;
   opacity: 0;
-  animation: cursor-trail-fade 700ms ease-out forwards;
+  animation: cursor-trail-fade 1100ms ease-out forwards;
 }
 
 @keyframes cursor-trail-fade {
@@ -20,5 +20,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor-trail__spark { animation-duration: 300ms; }
+  .cursor-trail__spark { animation-duration: 500ms; }
 }

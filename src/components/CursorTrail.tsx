@@ -24,15 +24,25 @@ const SPARKS = [
   { src: smallDarkPink, width: 3, height: 3 },
   { src: mediumPink, width: 5, height: 6 },
 ]
+const MAX_TRAIL_SPARKS = 20
+const TRAIL_DISTANCE = 14
+const TRAIL_SPREAD = 18
 
 export function CursorTrail() {
   const [sparks, setSparks] = useState<TrailSpark[]>([])
   const nextId = useRef(0)
   const lastSpawnTime = useRef(0)
+  const lastPointerPosition = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
     function addTrailIcon(event: PointerEvent) {
       if (event.pointerType !== 'mouse') return
+
+      const previousPosition = lastPointerPosition.current
+      const dx = previousPosition ? event.clientX - previousPosition.x : 0
+      const dy = previousPosition ? event.clientY - previousPosition.y : 0
+      const distance = Math.hypot(dx, dy)
+      lastPointerPosition.current = { x: event.clientX, y: event.clientY }
 
       const now = performance.now()
       if (now - lastSpawnTime.current < 28) return
@@ -40,12 +50,14 @@ export function CursorTrail() {
 
       const id = nextId.current++
       const spark = SPARKS[id % SPARKS.length]
+      const offsetX = distance > 0 ? (dx / distance) * TRAIL_DISTANCE : 0
+      const offsetY = distance > 0 ? (dy / distance) * TRAIL_DISTANCE : 0
       setSparks((current) => [
-        ...current.slice(-9),
+        ...current.slice(-(MAX_TRAIL_SPARKS - 1)),
         {
           id,
-          x: event.clientX + (Math.random() - 0.5) * 10,
-          y: event.clientY + (Math.random() - 0.5) * 10,
+          x: event.clientX - offsetX + (Math.random() - 0.5) * TRAIL_SPREAD,
+          y: event.clientY - offsetY + (Math.random() - 0.5) * TRAIL_SPREAD,
           ...spark,
         },
       ])
