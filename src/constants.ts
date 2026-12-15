@@ -2,6 +2,7 @@ import linkedinIcon from './assets/linkedin.png'
 import githubIcon from './assets/github.png'
 import mailIcon from './assets/mail.png'
 import fileIcon from './assets/file.png'
+import aboutMeIcon from './assets/about me.png'
 import type { AppShortcut, DesktopPosition } from './types'
 
 export const DOCK_APPS: AppShortcut[] = [
@@ -13,9 +14,11 @@ export const DOCK_APPS: AppShortcut[] = [
 export const DESKTOP_ITEMS: AppShortcut[] = [
   { id: 'resume', label: 'resume.pdf', icon: fileIcon },
   { id: 'crossword', label: 'crossword', icon: mailIcon },
+  { id: 'about-me', label: 'about me', icon: aboutMeIcon },
 ]
 
 export const INITIAL_DESKTOP_POSITIONS: Record<string, DesktopPosition> = {
   resume: { x: 0.345, y: 0.392 },
   crossword: { x: 0.543, y: 0.53 },
+  'about-me': { x: 0.765, y: 0.39 },
 }
