@@ -33,6 +33,6 @@
 
 .desktop-item.is-selected .desktop-icon { background: rgb(0 0 0 / 10%); }
 
-.desktop-icon img { width: 58px; height: 58px; image-rendering: pixelated; }
+.desktop-icon img { width: 63px; height: 63px; image-rendering: pixelated; }
 .desktop-label { max-width: 100%; padding: 1px 3px; border-radius: 3px; font-size: 13px; font-weight: 600; line-height: 1.2; }
 .desktop-item.is-selected .desktop-label { background: #eee3eb; }
