@@ -1,5 +1,6 @@
 import linkedinIcon from './assets/linkedin.png'
 import mailIcon from './assets/mail.png'
+import fileIcon from './assets/file.png'
 import type { AppShortcut, DesktopPosition } from './types'
 
 export const DOCK_APPS: AppShortcut[] = [
@@ -8,7 +9,7 @@ export const DOCK_APPS: AppShortcut[] = [
 ]
 
 export const DESKTOP_ITEMS: AppShortcut[] = [
-  { id: 'resume', label: 'resume.pdf', icon: linkedinIcon },
+  { id: 'resume', label: 'resume.pdf', icon: fileIcon },
   { id: 'crossword', label: 'crossword', icon: mailIcon },
 ]
 
