@@ -1,4 +1,5 @@
 import linkedinIcon from './assets/linkedin.png'
+import githubIcon from './assets/github.png'
 import mailIcon from './assets/mail.png'
 import fileIcon from './assets/file.png'
 import type { AppShortcut, DesktopPosition } from './types'
@@ -6,6 +7,7 @@ import type { AppShortcut, DesktopPosition } from './types'
 export const DOCK_APPS: AppShortcut[] = [
   { id: 'linkedin', label: 'LinkedIn', icon: linkedinIcon, url: 'https://www.linkedin.com/in/wny-guo/' },
   { id: 'mail', label: 'Mail', icon: mailIcon, url: 'mailto:wendy.guo@live.com' },
+  { id: 'github', label: 'GitHub', icon: githubIcon, url: 'https://github.com/wendy-guo' },
 ]
 
 export const DESKTOP_ITEMS: AppShortcut[] = [
