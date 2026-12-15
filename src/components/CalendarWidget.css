@@ -1,0 +1,41 @@
+.calendar-widget {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  display: flex;
+  width: 132px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #ffffffa6;
+  border-radius: 14px;
+  color: #51404e;
+  background: #fff9fddd;
+  box-shadow: 0 8px 24px #512b4d1f;
+  pointer-events: none;
+}
+
+.calendar-widget__month {
+  padding: 8px 12px;
+  color: #fff;
+  background: #a76e94;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.calendar-widget__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px 12px;
+}
+
+.calendar-widget__day {
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.calendar-widget__weekday {
+  font-size: 12px;
+}
