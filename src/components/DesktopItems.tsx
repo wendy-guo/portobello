@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { DESKTOP_ITEMS, INITIAL_DESKTOP_POSITIONS } from '../constants'
 import type { DesktopPosition } from '../types'
 import type { AppShortcut } from '../types'
@@ -12,6 +12,16 @@ type DesktopItemsProps = {
 export function DesktopItems({ onOpenApp }: DesktopItemsProps) {
   const [selectedItem, setSelectedItem] = useState<string | null>(null)
   const [positions, setPositions] = useState({ ...INITIAL_DESKTOP_POSITIONS })
+
+  useEffect(() => {
+    function clearSelectionOutsideItems(event: PointerEvent) {
+      if (event.target instanceof Element && event.target.closest('.desktop-item')) return
+      setSelectedItem(null)
+    }
+
+    document.addEventListener('pointerdown', clearSelectionOutsideItems)
+    return () => document.removeEventListener('pointerdown', clearSelectionOutsideItems)
+  }, [])
 
   return (
     <section className="desktop-items" aria-label="Desktop items">
