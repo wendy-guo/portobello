@@ -24,7 +24,7 @@ const SPARKS = [
   { src: smallDarkPink, width: 3, height: 3 },
   { src: mediumPink, width: 5, height: 6 },
 ]
-const MAX_TRAIL_SPARKS = 20
+const MAX_TRAIL_SPARKS = 27
 const TRAIL_DISTANCE = 14
 const TRAIL_SPREAD = 18
 
