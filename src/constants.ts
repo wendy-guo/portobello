@@ -1,5 +1,5 @@
-import linkedinIcon from './assets/linkedin.svg'
-import mailIcon from './assets/mail.svg'
+import linkedinIcon from './assets/linkedin.png'
+import mailIcon from './assets/mail.png'
 import type { AppShortcut, DesktopPosition } from './types'
 
 export const DOCK_APPS: AppShortcut[] = [
