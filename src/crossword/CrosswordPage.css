@@ -1,0 +1,13 @@
+.crossword-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: #f8f7f5;
+  color: #302832;
+}
+
+.crossword-page p {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+}
