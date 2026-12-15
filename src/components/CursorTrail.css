@@ -1,0 +1,24 @@
+.cursor-trail {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cursor-trail__icon {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+  opacity: 0;
+  animation: cursor-trail-fade 700ms ease-out forwards;
+}
+
+@keyframes cursor-trail-fade {
+  0% { opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-trail__icon { animation-duration: 300ms; }
+}
