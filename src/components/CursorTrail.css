@@ -6,7 +6,7 @@
   pointer-events: none;
 }
 
-.cursor-trail__icon {
+.cursor-trail__spark {
   position: absolute;
   transform: translate(-50%, -50%);
   image-rendering: pixelated;
@@ -20,5 +20,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor-trail__icon { animation-duration: 300ms; }
+  .cursor-trail__spark { animation-duration: 300ms; }
 }

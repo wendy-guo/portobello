@@ -1,18 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
-import githubIcon from '../assets/github.png'
+import mediumBabyPink from '../assets/mouse/med spark baby pink.png'
+import mediumDarkPink from '../assets/mouse/med spark dark pink.png'
+import mediumPink from '../assets/mouse/med spark med pink.png'
+import smallBabyPink from '../assets/mouse/smol spark baby pink.png'
+import smallDarkPink from '../assets/mouse/smol spark dark pink.png'
+import smallPink from '../assets/mouse/smol spark med pink.png'
 import './CursorTrail.css'
 
-type TrailIcon = {
+type TrailSpark = {
   id: number
   x: number
   y: number
-  size: number
+  src: string
+  width: number
+  height: number
 }
 
-const ICON_SIZES = [6, 9, 7, 11, 8, 5, 10, 7, 12, 6]
+const SPARKS = [
+  { src: smallBabyPink, width: 3, height: 3 },
+  { src: mediumDarkPink, width: 5, height: 6 },
+  { src: smallPink, width: 3, height: 3 },
+  { src: mediumBabyPink, width: 5, height: 6 },
+  { src: smallDarkPink, width: 3, height: 3 },
+  { src: mediumPink, width: 5, height: 6 },
+]
 
 export function CursorTrail() {
-  const [icons, setIcons] = useState<TrailIcon[]>([])
+  const [sparks, setSparks] = useState<TrailSpark[]>([])
   const nextId = useRef(0)
   const lastSpawnTime = useRef(0)
 
@@ -25,13 +39,14 @@ export function CursorTrail() {
       lastSpawnTime.current = now
 
       const id = nextId.current++
-      setIcons((current) => [
+      const spark = SPARKS[id % SPARKS.length]
+      setSparks((current) => [
         ...current.slice(-9),
         {
           id,
-          x: event.clientX,
-          y: event.clientY,
-          size: ICON_SIZES[id % ICON_SIZES.length],
+          x: event.clientX + (Math.random() - 0.5) * 10,
+          y: event.clientY + (Math.random() - 0.5) * 10,
+          ...spark,
         },
       ])
     }
@@ -42,14 +57,14 @@ export function CursorTrail() {
 
   return (
     <div className="cursor-trail" aria-hidden="true">
-      {icons.map((icon) => (
+      {sparks.map((spark) => (
         <img
-          key={icon.id}
-          className="cursor-trail__icon"
-          src={githubIcon}
+          key={spark.id}
+          className="cursor-trail__spark"
+          src={spark.src}
           alt=""
           draggable="false"
-          style={{ left: icon.x, top: icon.y, width: icon.size, height: icon.size }}
+          style={{ left: spark.x, top: spark.y, width: spark.width, height: spark.height }}
         />
       ))}
     </div>
