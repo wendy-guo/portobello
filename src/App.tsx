@@ -1,34 +1,34 @@
-import { useEffect, useState } from 'react'
+import { Route, Routes, useNavigate } from 'react-router-dom'
 import { DesktopItems } from './components/DesktopItems'
 import { DockItems } from './components/DockItems'
 import { CrosswordPage } from './crossword/CrosswordPage'
 import type { AppShortcut } from './types'
 
-function App() {
-  const [pathname, setPathname] = useState(window.location.pathname)
-
-  useEffect(() => {
-    const syncPathname = () => setPathname(window.location.pathname)
-    window.addEventListener('popstate', syncPathname)
-    return () => window.removeEventListener('popstate', syncPathname)
-  }, [])
+function DesktopPage() {
+  const navigate = useNavigate()
 
   function openDesktopApp(app: AppShortcut) {
     if (app.id === 'crossword') {
-      window.history.pushState({}, '', '/crossword')
-      setPathname('/crossword')
+      navigate('/crossword')
       return
     }
     console.log(`Open ${app.label}`)
   }
-
-  if (pathname === '/crossword') return <CrosswordPage />
 
   return (
     <main className="desktop" aria-label="Desktop">
       <DesktopItems onOpenApp={openDesktopApp} />
       <DockItems />
     </main>
+  )
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<DesktopPage />} />
+      <Route path="/crossword" element={<CrosswordPage />} />
+    </Routes>
   )
 }
 
