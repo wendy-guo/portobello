@@ -9,6 +9,7 @@ type DragState = {
   startY: number
   grabOffset: { x: number; y: number }
   moved: boolean
+  lastPosition: DesktopPosition | null
 }
 
 type DesktopItemButtonProps = {
@@ -40,6 +41,7 @@ export function DesktopItemButton({
       startY: event.clientY,
       grabOffset: { x: event.clientX - rect.left, y: event.clientY - rect.top },
       moved: false,
+      lastPosition: null,
     }
     event.currentTarget.setPointerCapture(event.pointerId)
   }
@@ -60,11 +62,19 @@ export function DesktopItemButton({
       { width: event.currentTarget.offsetWidth, height: event.currentTarget.offsetHeight },
       { width: window.innerWidth, height: window.innerHeight },
     )
+    drag.lastPosition = position
     onPositionChange(position)
   }
 
   function handlePointerEnd() {
-    if (dragState.current?.moved) {
+    const drag = dragState.current
+    if (drag?.moved) {
+      if (drag.lastPosition) {
+        console.log(`Desktop item position for ${app.label}:`, {
+          x: Number(drag.lastPosition.x.toFixed(3)),
+          y: Number(drag.lastPosition.y.toFixed(3)),
+        })
+      }
       window.setTimeout(() => { suppressClick.current = false }, 0)
     }
     dragState.current = null
