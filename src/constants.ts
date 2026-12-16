@@ -18,7 +18,7 @@ export const DESKTOP_ITEMS: AppShortcut[] = [
 ]
 
 export const INITIAL_DESKTOP_POSITIONS: Record<string, DesktopPosition> = {
-  resume: { x: 0.345, y: 0.392 },
-  crossword: { x: 0.543, y: 0.53 },
-  'about-me': { x: 0.765, y: 0.39 },
+  resume: { x: 0.389, y: 0.409 },
+  crossword: { x: 0.474, y: 0.484 },
+  'about-me': { x: 0.451, y: 0.281 },
 }
