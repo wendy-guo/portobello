@@ -1,5 +1,4 @@
 import { Route, Routes, useNavigate } from 'react-router-dom'
-import { CalendarWidget } from './components/CalendarWidget'
 import { CursorTrail } from './components/CursorTrail'
 import { DesktopItems } from './components/DesktopItems'
 import { DockItems } from './components/DockItems'
@@ -20,7 +19,6 @@ function DesktopPage() {
   return (
     <main className="desktop" aria-label="Desktop">
       <CursorTrail />
-      <CalendarWidget />
       <DesktopItems onOpenApp={openDesktopApp} />
       <DockItems />
     </main>
