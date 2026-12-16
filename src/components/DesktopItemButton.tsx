@@ -97,7 +97,12 @@ export function DesktopItemButton({
       aria-pressed={selected}
     >
       <span className="desktop-icon">
-        <img src={app.icon} alt="" draggable="false" />
+        <img
+          className={app.id === 'about-me' ? 'desktop-icon__image--original-size' : undefined}
+          src={app.icon}
+          alt=""
+          draggable="false"
+        />
       </span>
       <span className="desktop-label">{app.label}</span>
     </button>
