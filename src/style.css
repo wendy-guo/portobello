@@ -12,14 +12,15 @@
 
 * { box-sizing: border-box; }
 
-html, body, #root { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
-body { min-height: 100vh; }
+html, body, #root { width: 100%; min-width: 320px; height: 100%; margin: 0; overflow: hidden; }
+#root { height: 100vh; height: 100dvh; }
+body { overscroll-behavior: none; }
 button { font: inherit; }
 
 .desktop {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  height: 100%;
   overflow: hidden;
   background-color: #edcde2;
   background-image: url('./assets/background.png');
