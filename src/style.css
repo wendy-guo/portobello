@@ -22,7 +22,7 @@ button { font: inherit; }
   min-height: 100vh;
   overflow: hidden;
   background-color: #edcde2;
-  background-image: url('./assets/banckground.png');
+  background-image: url('./assets/background.png');
   background-position: center;
   background-size: cover;
   user-select: none;
