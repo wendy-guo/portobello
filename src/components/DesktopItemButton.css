@@ -12,6 +12,7 @@
   background: transparent;
   cursor: pointer;
   pointer-events: auto;
+  touch-action: none;
   text-shadow: 0 1px 3px #512b4d99;
   -webkit-tap-highlight-color: transparent;
 }
