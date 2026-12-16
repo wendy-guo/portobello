@@ -1,7 +1,7 @@
 .desktop-item {
   position: absolute;
   display: flex;
-  width: 72px;
+  width: 82px;
   flex-direction: column;
   align-items: center;
   gap: 2px;
@@ -21,8 +21,8 @@
 
 .desktop-icon {
   display: grid;
-  width: 71px;
-  height: 71px;
+  width: 81px;
+  height: 81px;
   place-items: center;
   padding: 0;
   border: 0;
@@ -33,6 +33,6 @@
 
 .desktop-item.is-selected .desktop-icon { background: rgb(0 0 0 / 10%); }
 
-.desktop-icon img { width: 63px; height: auto; image-rendering: pixelated; }
+.desktop-icon img { width: 73px; height: auto; image-rendering: pixelated; }
 .desktop-label { width: max-content; padding: 2px 6px; border-radius: 3px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .desktop-item.is-selected .desktop-label { background: #e6b3d6; }
