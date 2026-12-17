@@ -1,0 +1,21 @@
+.face {
+  position: relative;
+  width: 213px;
+  height: 213px;
+  image-rendering: pixelated;
+}
+
+.face__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+}
+
+.face__base { z-index: 1; }
+.face__eyes { z-index: 2; }
+.face__hair { z-index: 3; }
+.face__bow { z-index: 4; }
