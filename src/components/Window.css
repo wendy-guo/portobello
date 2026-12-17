@@ -24,12 +24,9 @@
   justify-content: flex-end;
   padding: 2px 4px;
   border-bottom: 0;
-  cursor: grab;
   touch-action: none;
   user-select: none;
 }
-
-.window__top-bar:active { cursor: grabbing; }
 
 .window__close {
   display: grid;
