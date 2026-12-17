@@ -84,7 +84,13 @@ function ImageOptions<T extends string>({
       aria-pressed={selected === id}
       onClick={() => onSelect(id)}
     >
-      <span className={`mirror-mirror-window__option-image${category === 'Eyes' ? ' mirror-mirror-window__option-image--eyes' : ''}`}>
+      <span
+        className={`mirror-mirror-window__option-image${category === 'Eyes'
+          ? ' mirror-mirror-window__option-image--eyes'
+          : category === 'Hair'
+            ? ' mirror-mirror-window__option-image--hair'
+            : ' mirror-mirror-window__option-image--bow'}`}
+      >
         <img src={image} alt="" draggable="false" />
       </span>
     </button>
