@@ -42,7 +42,9 @@ export function MirrorMirrorWindow({ origin, onClose }: MirrorMirrorWindowProps)
               aria-pressed={draftBow === id}
               onClick={() => setDraftBow(id)}
             >
-              <img src={image} alt="" draggable="false" />
+              <span className="mirror-mirror-window__bow-image">
+                <img src={image} alt="" draggable="false" />
+              </span>
             </button>
           ))}
           <button

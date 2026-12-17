@@ -24,11 +24,19 @@
   background: rgb(255 255 255 / 55%);
 }
 
-.mirror-mirror-window__bow-button img {
+.mirror-mirror-window__bow-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.mirror-mirror-window__bow-image img {
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
   object-fit: contain;
+  transform: translateY(50%);
 }
 
 .mirror-mirror-window__okay-button {
