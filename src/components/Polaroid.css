@@ -5,6 +5,8 @@
   height: 240px;
   justify-content: center;
   padding-top: 20px;
+  border-right: 1px solid #f2f2f2;
+  border-bottom: 1px solid #f2f2f2;
   background: #fff;
 }
 
