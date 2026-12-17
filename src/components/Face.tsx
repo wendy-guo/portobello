@@ -1,7 +1,7 @@
-import baseImage from '../assets/base.png'
-import eyesImage from '../assets/eyes.png'
-import hairImage from '../assets/hair.png'
-import bowImage from '../assets/bow.png'
+import baseImage from '../assets/face/base.png'
+import eyesImage from '../assets/face/eyes_1.png'
+import hairImage from '../assets/face/hair_1.png'
+import bowImage from '../assets/face/bow_1.png'
 import './Face.css'
 
 export function Face() {
