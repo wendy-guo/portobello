@@ -39,6 +39,10 @@
   transform: translateY(25%) scale(1.1);
 }
 
+.mirror-mirror-window__option-image--eyes img {
+  transform: translateY(-10%) scale(1.2);
+}
+
 .mirror-mirror-window__okay-button {
   margin-left: auto;
   padding: 6px 12px;
