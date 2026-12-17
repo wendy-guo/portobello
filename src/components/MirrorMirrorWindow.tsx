@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import bowOneImage from '../assets/face/bow_1.png'
+import bowTwoImage from '../assets/face/bow_2.png'
+import bowThreeImage from '../assets/face/bow_3.png'
 import { ABOUT_ME_WINDOW_COLORS } from '../constants'
 import { useFaceSelection, type FaceSelection } from './FaceSelectionContext'
 import { Window } from './Window'
@@ -10,7 +13,11 @@ type MirrorMirrorWindowProps = {
   onClose: () => void
 }
 
-const BOW_OPTIONS: FaceSelection['bow'][] = ['bow_1', 'bow_2', 'bow_3']
+const BOW_OPTIONS: { id: FaceSelection['bow']; image: string }[] = [
+  { id: 'bow_1', image: bowOneImage },
+  { id: 'bow_2', image: bowTwoImage },
+  { id: 'bow_3', image: bowThreeImage },
+]
 
 export function MirrorMirrorWindow({ origin, onClose }: MirrorMirrorWindowProps) {
   const { selection, setSelection } = useFaceSelection()
@@ -26,15 +33,16 @@ export function MirrorMirrorWindow({ origin, onClose }: MirrorMirrorWindowProps)
     <Window
       content={(
         <div className="mirror-mirror-window__content">
-          {BOW_OPTIONS.map((bow, index) => (
+          {BOW_OPTIONS.map(({ id, image }, index) => (
             <button
-              key={bow}
+              key={id}
               className="mirror-mirror-window__bow-button"
               type="button"
-              aria-pressed={draftBow === bow}
-              onClick={() => setDraftBow(bow)}
+              aria-label={`Bow ${index + 1}`}
+              aria-pressed={draftBow === id}
+              onClick={() => setDraftBow(id)}
             >
-              bow {index + 1}
+              <img src={image} alt="" draggable="false" />
             </button>
           ))}
           <button
