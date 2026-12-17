@@ -40,11 +40,11 @@
 }
 
 .mirror-mirror-window__option-image--eyes img {
-  transform: translateY(-10%) scale(1.2);
+  transform: translateY(-15%) scale(1.32);
 }
 
 .mirror-mirror-window__option-image--hair img {
-  transform: translateY(-20%) scale(1.1);
+  transform: translateY(-10%) scale(1.1);
 }
 
 .mirror-mirror-window__option-image--bow img {
