@@ -3,7 +3,6 @@
   display: flex;
   width: 180px;
   height: 240px;
-  min-height: 80px;
   justify-content: center;
   padding-top: 20px;
   background: #fff;
@@ -13,8 +12,6 @@
   display: grid;
   width: 150px;
   height: 150px;
-  min-width: 150px;
-  min-height: 150px;
   flex: 0 0 150px;
   place-items: center;
   background: #ccc;
@@ -24,4 +21,18 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .polaroid {
+    width: 60px;
+    height: 80px;
+    padding-top: calc(20px / 3);
+  }
+
+  .polaroid__image {
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
+  }
 }
