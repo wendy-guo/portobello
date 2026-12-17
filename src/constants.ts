@@ -22,3 +22,10 @@ export const INITIAL_DESKTOP_POSITIONS: Record<string, DesktopPosition> = {
   crossword: { x: 0.474, y: 0.484 },
   'about-me': { x: 0.451, y: 0.281 },
 }
+
+export const ABOUT_ME_WINDOW_COLORS = {
+  content: '#FB9EC3',
+  topBar: '#F3AFC6',
+  lowlight: '#E4689A',
+  highlight: '#F7A7C7',
+}
