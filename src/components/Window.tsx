@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import type { WindowOrigin } from '../types'
 import './Window.css'
 
@@ -17,6 +17,7 @@ type WindowProps = {
   topBarColor: string
   contentColor: string
   origin: WindowOrigin
+  closeRequested?: boolean
   onClose?: () => void
 }
 
@@ -27,12 +28,14 @@ export function Window({
   topBarColor,
   contentColor,
   origin,
+  closeRequested = false,
   onClose,
 }: WindowProps) {
   const [phase, setPhase] = useState<'opening' | 'open' | 'closing'>('opening')
   const [position, setPosition] = useState<{ left: number; top: number } | null>(null)
   const windowRef = useRef<HTMLElement>(null)
   const closeTimer = useRef<number | null>(null)
+  const closeStarted = useRef(false)
   const dragState = useRef<DragState | null>(null)
   const colors = {
     '--window-highlight': highlightColor,
@@ -55,10 +58,16 @@ export function Window({
   }, [])
 
   function handleClose() {
+    if (closeStarted.current) return
+    closeStarted.current = true
     setTransformOriginToIcon()
     setPhase('closing')
     closeTimer.current = globalThis.window.setTimeout(() => onClose?.(), 240)
   }
+
+  useEffect(() => {
+    if (closeRequested) handleClose()
+  }, [closeRequested])
 
   function handleTopBarPointerDown(event: PointerEvent<HTMLElement>) {
     if (event.button !== 0 || (event.target instanceof Element && event.target.closest('.window__close'))) return
