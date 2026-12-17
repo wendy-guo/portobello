@@ -2,7 +2,7 @@ import { createContext, useContext, useState, type Dispatch, type ReactNode, typ
 
 export type FaceSelection = {
   eyes: 'eyes_1'
-  hair: 'hair_1'
+  hair: 'hair_1' | 'hair_2' | 'hair_3' | 'hair_4' | 'hair_5' | 'hair_6' | 'hair_7'
   bow: 'bow_1' | 'bow_2' | 'bow_3'
 }
 

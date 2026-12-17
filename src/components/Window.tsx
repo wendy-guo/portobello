@@ -10,6 +10,11 @@ type DragState = {
   startTop: number
 }
 
+type WindowTab = {
+  id: string
+  label: string
+}
+
 type WindowProps = {
   content: ReactNode
   highlightColor: string
@@ -18,6 +23,9 @@ type WindowProps = {
   contentColor: string
   origin: WindowOrigin
   closeRequested?: boolean
+  tabs?: WindowTab[]
+  activeTab?: string
+  onTabChange?: (tabId: string) => void
   onClose?: () => void
 }
 
@@ -29,6 +37,9 @@ export function Window({
   contentColor,
   origin,
   closeRequested = false,
+  tabs,
+  activeTab,
+  onTabChange,
   onClose,
 }: WindowProps) {
   const [phase, setPhase] = useState<'opening' | 'open' | 'closing'>('opening')
@@ -70,7 +81,7 @@ export function Window({
   }, [closeRequested])
 
   function handleTopBarPointerDown(event: PointerEvent<HTMLElement>) {
-    if (event.button !== 0 || (event.target instanceof Element && event.target.closest('.window__close'))) return
+    if (event.button !== 0 || (event.target instanceof Element && event.target.closest('button'))) return
 
     const windowElement = event.currentTarget.parentElement
     if (!windowElement) return
@@ -117,6 +128,22 @@ export function Window({
         onPointerUp={handleTopBarPointerEnd}
         onPointerCancel={handleTopBarPointerEnd}
       >
+        {tabs && tabs.length > 0 && (
+          <div className="window__tabs" role="tablist" aria-label="Window tabs">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                className="window__tab"
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                onClick={() => onTabChange?.(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        )}
         <button
           className="window__close"
           type="button"
