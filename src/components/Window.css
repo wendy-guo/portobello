@@ -18,6 +18,7 @@
   align-items: center;
   justify-content: flex-end;
   padding: 2px 4px;
+  border-bottom: 0;
 }
 
 .window__close {
@@ -37,4 +38,5 @@
 
 .window__content {
   min-height: 120px;
+  border-top: 0;
 }
