@@ -1,26 +1,19 @@
 import { useState } from 'react'
-import { Route, Routes, useNavigate } from 'react-router-dom'
 import { AboutMeWindow } from './components/AboutMeWindow'
 import { CursorTrail } from './components/CursorTrail'
 import { DesktopItems } from './components/DesktopItems'
 import { DockItems } from './components/DockItems'
 import { FaceSelectionProvider } from './components/FaceSelectionContext'
 import { MirrorMirrorWindow } from './components/MirrorMirrorWindow'
-import { CrosswordPage } from './crossword/CrosswordPage'
 import type { AppShortcut, WindowOrigin } from './types'
 
 function DesktopPage() {
-  const navigate = useNavigate()
   const [aboutMeOpen, setAboutMeOpen] = useState(false)
   const [mirrorMirrorOpen, setMirrorMirrorOpen] = useState(false)
   const [aboutMeOrigin, setAboutMeOrigin] = useState<WindowOrigin | null>(null)
   const [mirrorMirrorOrigin, setMirrorMirrorOrigin] = useState<WindowOrigin | null>(null)
 
   function openDesktopApp(app: AppShortcut, origin: WindowOrigin) {
-    if (app.id === 'crossword') {
-      navigate('/crossword')
-      return
-    }
     if (app.id === 'about-me') {
       setAboutMeOrigin(origin)
       setAboutMeOpen(true)
@@ -52,12 +45,7 @@ function DesktopPage() {
 }
 
 function App() {
-  return (
-    <Routes>
-      <Route path="/" element={<DesktopPage />} />
-      <Route path="/crossword" element={<CrosswordPage />} />
-    </Routes>
-  )
+  return <DesktopPage />
 }
 
 export default App
