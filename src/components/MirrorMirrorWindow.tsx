@@ -17,6 +17,8 @@ import './MirrorMirrorWindow.css'
 
 type MirrorMirrorWindowProps = {
   origin: WindowOrigin
+  zIndex: number
+  onActivate: () => void
   onClose: () => void
 }
 
@@ -68,7 +70,7 @@ function ImageOptions<T extends string>({
   ))
 }
 
-export function MirrorMirrorWindow({ origin, onClose }: MirrorMirrorWindowProps) {
+export function MirrorMirrorWindow({ origin, zIndex, onActivate, onClose }: MirrorMirrorWindowProps) {
   const { selection, setSelection } = useFaceSelection()
   const [activeTab, setActiveTab] = useState<'bow' | 'hair'>('bow')
   const [draftBow, setDraftBow] = useState(selection.bow)
@@ -103,6 +105,8 @@ export function MirrorMirrorWindow({ origin, onClose }: MirrorMirrorWindowProps)
       lowlightColor={ABOUT_ME_WINDOW_COLORS.lowlight}
       highlightColor={ABOUT_ME_WINDOW_COLORS.highlight}
       origin={origin}
+      zIndex={zIndex}
+      onActivate={onActivate}
       closeRequested={closeRequested}
       tabs={[
         { id: 'bow', label: 'bow' },

@@ -6,10 +6,12 @@ import './AboutMeWindow.css'
 
 type AboutMeWindowProps = {
   origin: WindowOrigin
+  zIndex: number
+  onActivate: () => void
   onClose: () => void
 }
 
-export function AboutMeWindow({ origin, onClose }: AboutMeWindowProps) {
+export function AboutMeWindow({ origin, zIndex, onActivate, onClose }: AboutMeWindowProps) {
   return (
     <Window
       content={
@@ -23,6 +25,8 @@ export function AboutMeWindow({ origin, onClose }: AboutMeWindowProps) {
       lowlightColor={ABOUT_ME_WINDOW_COLORS.lowlight}
       highlightColor={ABOUT_ME_WINDOW_COLORS.highlight}
       origin={origin}
+      zIndex={zIndex}
+      onActivate={onActivate}
       onClose={onClose}
     />
   )

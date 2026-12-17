@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { AboutMeWindow } from './components/AboutMeWindow'
 import { CursorTrail } from './components/CursorTrail'
 import { DesktopItems } from './components/DesktopItems'
@@ -8,23 +8,35 @@ import { MirrorMirrorWindow } from './components/MirrorMirrorWindow'
 import type { AppShortcut, WindowOrigin } from './types'
 
 function DesktopPage() {
-  const [aboutMeOpen, setAboutMeOpen] = useState(false)
-  const [mirrorMirrorOpen, setMirrorMirrorOpen] = useState(false)
-  const [aboutMeOrigin, setAboutMeOrigin] = useState<WindowOrigin | null>(null)
-  const [mirrorMirrorOrigin, setMirrorMirrorOrigin] = useState<WindowOrigin | null>(null)
+  const nextWindowZIndex = useRef(21)
+  const [aboutMeWindow, setAboutMeWindow] = useState<{ origin: WindowOrigin; zIndex: number } | null>(null)
+  const [mirrorMirrorWindow, setMirrorMirrorWindow] = useState<{ origin: WindowOrigin; zIndex: number } | null>(null)
+
+  function getNextWindowZIndex() {
+    const zIndex = nextWindowZIndex.current
+    nextWindowZIndex.current += 1
+    return zIndex
+  }
 
   function openDesktopApp(app: AppShortcut, origin: WindowOrigin) {
     if (app.id === 'about-me') {
-      setAboutMeOrigin(origin)
-      setAboutMeOpen(true)
+      setAboutMeWindow({ origin, zIndex: getNextWindowZIndex() })
       return
     }
     if (app.id === 'mirror-mirror') {
-      setMirrorMirrorOrigin(origin)
-      setMirrorMirrorOpen(true)
+      setMirrorMirrorWindow({ origin, zIndex: getNextWindowZIndex() })
       return
     }
     console.log(`Open ${app.label}`)
+  }
+
+  function bringWindowToFront(windowId: 'about-me' | 'mirror-mirror') {
+    const zIndex = getNextWindowZIndex()
+    if (windowId === 'about-me') {
+      setAboutMeWindow((current) => current && { ...current, zIndex })
+    } else {
+      setMirrorMirrorWindow((current) => current && { ...current, zIndex })
+    }
   }
 
   return (
@@ -33,11 +45,21 @@ function DesktopPage() {
         <CursorTrail />
         <DesktopItems onOpenApp={openDesktopApp} />
         <DockItems />
-        {aboutMeOpen && aboutMeOrigin && (
-          <AboutMeWindow origin={aboutMeOrigin} onClose={() => setAboutMeOpen(false)} />
+        {aboutMeWindow && (
+          <AboutMeWindow
+            origin={aboutMeWindow.origin}
+            zIndex={aboutMeWindow.zIndex}
+            onActivate={() => bringWindowToFront('about-me')}
+            onClose={() => setAboutMeWindow(null)}
+          />
         )}
-        {mirrorMirrorOpen && mirrorMirrorOrigin && (
-          <MirrorMirrorWindow origin={mirrorMirrorOrigin} onClose={() => setMirrorMirrorOpen(false)} />
+        {mirrorMirrorWindow && (
+          <MirrorMirrorWindow
+            origin={mirrorMirrorWindow.origin}
+            zIndex={mirrorMirrorWindow.zIndex}
+            onActivate={() => bringWindowToFront('mirror-mirror')}
+            onClose={() => setMirrorMirrorWindow(null)}
+          />
         )}
       </main>
     </FaceSelectionProvider>

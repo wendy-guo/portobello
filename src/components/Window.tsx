@@ -22,6 +22,8 @@ type WindowProps = {
   topBarColor: string
   contentColor: string
   origin: WindowOrigin
+  zIndex: number
+  onActivate: () => void
   closeRequested?: boolean
   tabs?: WindowTab[]
   activeTab?: string
@@ -36,6 +38,8 @@ export function Window({
   topBarColor,
   contentColor,
   origin,
+  zIndex,
+  onActivate,
   closeRequested = false,
   tabs,
   activeTab,
@@ -119,7 +123,12 @@ export function Window({
     : {}
 
   return (
-    <section ref={windowRef} className={`window window--${phase}`} style={{ ...colors, ...placement }}>
+    <section
+      ref={windowRef}
+      className={`window window--${phase}`}
+      style={{ ...colors, ...placement, zIndex }}
+      onPointerDown={onActivate}
+    >
       <header
         className="window__top-bar"
         style={{ backgroundColor: topBarColor }}
