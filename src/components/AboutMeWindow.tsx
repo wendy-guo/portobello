@@ -1,13 +1,15 @@
 import { ABOUT_ME_WINDOW_COLORS } from '../constants'
 import { Polaroid } from './Polaroid'
 import { Window } from './Window'
+import type { WindowOrigin } from '../types'
 import './AboutMeWindow.css'
 
 type AboutMeWindowProps = {
+  origin: WindowOrigin
   onClose: () => void
 }
 
-export function AboutMeWindow({ onClose }: AboutMeWindowProps) {
+export function AboutMeWindow({ origin, onClose }: AboutMeWindowProps) {
   return (
     <Window
       content={
@@ -20,6 +22,7 @@ export function AboutMeWindow({ onClose }: AboutMeWindowProps) {
       topBarColor={ABOUT_ME_WINDOW_COLORS.topBar}
       lowlightColor={ABOUT_ME_WINDOW_COLORS.lowlight}
       highlightColor={ABOUT_ME_WINDOW_COLORS.highlight}
+      origin={origin}
       onClose={onClose}
     />
   )

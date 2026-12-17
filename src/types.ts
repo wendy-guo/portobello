@@ -7,6 +7,13 @@ export type AppShortcut = {
   url?: string
 }
 
+export type WindowOrigin = {
+  left: number
+  top: number
+  width: number
+  height: number
+}
+
 export type DesktopPosition = {
   x: number
   y: number

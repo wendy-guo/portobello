@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { DESKTOP_ITEMS, INITIAL_DESKTOP_POSITIONS } from '../constants'
-import type { DesktopPosition } from '../types'
+import type { DesktopPosition, WindowOrigin } from '../types'
 import type { AppShortcut } from '../types'
 import { DesktopItemButton } from './DesktopItemButton'
 import './DesktopItems.css'
 
 type DesktopItemsProps = {
-  onOpenApp: (app: AppShortcut) => void
+  onOpenApp: (app: AppShortcut, origin: WindowOrigin) => void
 }
 
 export function DesktopItems({ onOpenApp }: DesktopItemsProps) {
@@ -38,7 +38,7 @@ export function DesktopItems({ onOpenApp }: DesktopItemsProps) {
             setSelectedItem(app.id)
             console.log(`Selected ${app.label}`)
           }}
-          onOpen={() => onOpenApp(app)}
+          onOpen={(origin) => onOpenApp(app, origin)}
         />
       ))}
     </section>

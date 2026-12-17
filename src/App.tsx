@@ -7,23 +7,27 @@ import { DockItems } from './components/DockItems'
 import { FaceSelectionProvider } from './components/FaceSelectionContext'
 import { MirrorMirrorWindow } from './components/MirrorMirrorWindow'
 import { CrosswordPage } from './crossword/CrosswordPage'
-import type { AppShortcut } from './types'
+import type { AppShortcut, WindowOrigin } from './types'
 
 function DesktopPage() {
   const navigate = useNavigate()
   const [aboutMeOpen, setAboutMeOpen] = useState(false)
   const [mirrorMirrorOpen, setMirrorMirrorOpen] = useState(false)
+  const [aboutMeOrigin, setAboutMeOrigin] = useState<WindowOrigin | null>(null)
+  const [mirrorMirrorOrigin, setMirrorMirrorOrigin] = useState<WindowOrigin | null>(null)
 
-  function openDesktopApp(app: AppShortcut) {
+  function openDesktopApp(app: AppShortcut, origin: WindowOrigin) {
     if (app.id === 'crossword') {
       navigate('/crossword')
       return
     }
     if (app.id === 'about-me') {
+      setAboutMeOrigin(origin)
       setAboutMeOpen(true)
       return
     }
     if (app.id === 'mirror-mirror') {
+      setMirrorMirrorOrigin(origin)
       setMirrorMirrorOpen(true)
       return
     }
@@ -36,8 +40,12 @@ function DesktopPage() {
         <CursorTrail />
         <DesktopItems onOpenApp={openDesktopApp} />
         <DockItems />
-        {aboutMeOpen && <AboutMeWindow onClose={() => setAboutMeOpen(false)} />}
-        {mirrorMirrorOpen && <MirrorMirrorWindow onClose={() => setMirrorMirrorOpen(false)} />}
+        {aboutMeOpen && aboutMeOrigin && (
+          <AboutMeWindow origin={aboutMeOrigin} onClose={() => setAboutMeOpen(false)} />
+        )}
+        {mirrorMirrorOpen && mirrorMirrorOrigin && (
+          <MirrorMirrorWindow origin={mirrorMirrorOrigin} onClose={() => setMirrorMirrorOpen(false)} />
+        )}
       </main>
     </FaceSelectionProvider>
   )

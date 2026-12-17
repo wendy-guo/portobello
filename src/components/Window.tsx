@@ -1,4 +1,5 @@
-import { useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import type { WindowOrigin } from '../types'
 import './Window.css'
 
 type DragState = {
@@ -15,6 +16,7 @@ type WindowProps = {
   lowlightColor: string
   topBarColor: string
   contentColor: string
+  origin: WindowOrigin
   onClose?: () => void
 }
 
@@ -24,14 +26,39 @@ export function Window({
   lowlightColor,
   topBarColor,
   contentColor,
+  origin,
   onClose,
 }: WindowProps) {
+  const [phase, setPhase] = useState<'opening' | 'open' | 'closing'>('opening')
   const [position, setPosition] = useState<{ left: number; top: number } | null>(null)
+  const windowRef = useRef<HTMLElement>(null)
+  const closeTimer = useRef<number | null>(null)
   const dragState = useRef<DragState | null>(null)
   const colors = {
     '--window-highlight': highlightColor,
     '--window-lowlight': lowlightColor,
   } as CSSProperties
+
+  function setTransformOriginToIcon() {
+    const element = windowRef.current
+    if (!element) return
+    const layoutLeft = position?.left ?? (globalThis.window.innerWidth - element.offsetWidth) / 2
+    const layoutTop = position?.top ?? (globalThis.window.innerHeight - element.offsetHeight) / 2
+    element.style.setProperty('--window-origin-x', `${origin.left + origin.width / 2 - layoutLeft}px`)
+    element.style.setProperty('--window-origin-y', `${origin.top + origin.height / 2 - layoutTop}px`)
+  }
+
+  useLayoutEffect(() => {
+    setTransformOriginToIcon()
+    const frame = requestAnimationFrame(() => setPhase('open'))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  function handleClose() {
+    setTransformOriginToIcon()
+    setPhase('closing')
+    closeTimer.current = globalThis.window.setTimeout(() => onClose?.(), 240)
+  }
 
   function handleTopBarPointerDown(event: PointerEvent<HTMLElement>) {
     if (event.button !== 0 || (event.target instanceof Element && event.target.closest('.window__close'))) return
@@ -68,11 +95,11 @@ export function Window({
   }
 
   const placement: CSSProperties = position
-    ? { left: position.left, top: position.top, transform: 'none' }
+    ? { left: position.left, top: position.top, transform: 'translate(0, 0) scale(var(--window-scale))' }
     : {}
 
   return (
-    <section className="window" style={{ ...colors, ...placement }}>
+    <section ref={windowRef} className={`window window--${phase}`} style={{ ...colors, ...placement }}>
       <header
         className="window__top-bar"
         style={{ backgroundColor: topBarColor }}
@@ -85,7 +112,7 @@ export function Window({
           className="window__close"
           type="button"
           aria-label="Close window"
-          onClick={onClose}
+          onClick={handleClose}
         >
           ×
         </button>

@@ -1,15 +1,17 @@
 import { ABOUT_ME_WINDOW_COLORS } from '../constants'
 import { useFaceSelection, type FaceSelection } from './FaceSelectionContext'
 import { Window } from './Window'
+import type { WindowOrigin } from '../types'
 import './MirrorMirrorWindow.css'
 
 type MirrorMirrorWindowProps = {
+  origin: WindowOrigin
   onClose: () => void
 }
 
 const BOW_OPTIONS: FaceSelection['bow'][] = ['bow_1', 'bow_2', 'bow_3']
 
-export function MirrorMirrorWindow({ onClose }: MirrorMirrorWindowProps) {
+export function MirrorMirrorWindow({ origin, onClose }: MirrorMirrorWindowProps) {
   const { selection, setSelection } = useFaceSelection()
 
   return (
@@ -33,6 +35,7 @@ export function MirrorMirrorWindow({ onClose }: MirrorMirrorWindowProps) {
       topBarColor={ABOUT_ME_WINDOW_COLORS.topBar}
       lowlightColor={ABOUT_ME_WINDOW_COLORS.lowlight}
       highlightColor={ABOUT_ME_WINDOW_COLORS.highlight}
+      origin={origin}
       onClose={onClose}
     />
   )

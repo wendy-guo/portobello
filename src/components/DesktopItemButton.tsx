@@ -1,5 +1,5 @@
 import { useRef, type PointerEvent } from 'react'
-import type { AppShortcut, DesktopPosition } from '../types'
+import type { AppShortcut, DesktopPosition, WindowOrigin } from '../types'
 import { getClampedDesktopPosition } from '../utils/drag'
 import './DesktopItemButton.css'
 
@@ -18,7 +18,7 @@ type DesktopItemButtonProps = {
   selected: boolean
   onPositionChange: (position: DesktopPosition) => void
   onSelect: () => void
-  onOpen: () => void
+  onOpen: (origin: WindowOrigin) => void
 }
 
 export function DesktopItemButton({
@@ -94,7 +94,10 @@ export function DesktopItemButton({
         if (suppressClick.current) return
         onSelect()
       }}
-      onDoubleClick={onOpen}
+      onDoubleClick={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect()
+        onOpen({ left: rect.left, top: rect.top, width: rect.width, height: rect.height })
+      }}
       aria-pressed={selected}
     >
       <span className="desktop-icon">
