@@ -2,6 +2,7 @@ import linkedinIcon from './assets/linkedin.png'
 import githubIcon from './assets/github.png'
 import mailIcon from './assets/mail.png'
 import fileIcon from './assets/file.png'
+import mirrorMirrorIcon from './assets/face/mirror_mirror.png'
 import { Face } from './components/Face'
 import type { AppShortcut, DesktopPosition } from './types'
 
@@ -15,7 +16,7 @@ export const DESKTOP_ITEMS: AppShortcut[] = [
   { id: 'resume', label: 'resume.pdf', icon: fileIcon },
   { id: 'crossword', label: 'crossword', icon: mailIcon },
   { id: 'about-me', label: 'about me', icon: Face },
-  { id: 'mirror-mirror', label: 'mirror mirror', icon: Face },
+  { id: 'mirror-mirror', label: 'mirror mirror', icon: mirrorMirrorIcon },
 ]
 
 export const INITIAL_DESKTOP_POSITIONS: Record<string, DesktopPosition> = {
