@@ -12,6 +12,7 @@ type DockItemButtonProps = {
 
 export function DockItemButton({ app, onDragStart, onDrop, onDragEnd, onOpen }: DockItemButtonProps) {
   const suppressClick = useRef(false)
+  const Icon = app.icon
 
   return (
     <button
@@ -48,7 +49,7 @@ export function DockItemButton({ app, onDragStart, onDrop, onDragEnd, onOpen }: 
         onOpen()
       }}
     >
-      <img src={app.icon} alt="" draggable="false" />
+      {typeof Icon === 'string' ? <img src={Icon} alt="" draggable="false" /> : <Icon />}
     </button>
   )
 }

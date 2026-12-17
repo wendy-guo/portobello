@@ -29,6 +29,7 @@ export function DesktopItemButton({
   onSelect,
   onOpen,
 }: DesktopItemButtonProps) {
+  const Icon = app.icon
   const dragState = useRef<DragState | null>(null)
   const suppressClick = useRef(false)
 
@@ -97,7 +98,7 @@ export function DesktopItemButton({
       aria-pressed={selected}
     >
       <span className="desktop-icon">
-        <img src={app.icon} alt="" draggable="false" />
+        {typeof Icon === 'string' ? <img src={Icon} alt="" draggable="false" /> : <Icon />}
       </span>
       <span className="desktop-label">{app.label}</span>
     </button>
