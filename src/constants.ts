@@ -27,5 +27,5 @@ export const ABOUT_ME_WINDOW_COLORS = {
   content: '#FB9EC3',
   topBar: '#F3AFC6',
   lowlight: '#E4689A',
-  highlight: '#F7A7C7',
+  highlight: '#F3BBCE',
 }
