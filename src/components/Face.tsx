@@ -1,5 +1,9 @@
 import baseImage from '../assets/face/base.png'
 import eyesOneImage from '../assets/face/eyes_1.png'
+import eyesTwoImage from '../assets/face/eyes_2.png'
+import eyesThreeImage from '../assets/face/eyes_3.png'
+import eyesFourImage from '../assets/face/eyes_4.png'
+import eyesFiveImage from '../assets/face/eyes_5.png'
 import hairOneImage from '../assets/face/hair_1.png'
 import hairTwoImage from '../assets/face/hair_2.png'
 import hairThreeImage from '../assets/face/hair_3.png'
@@ -18,7 +22,13 @@ import { useFaceSelection } from './FaceSelectionContext'
 import './Face.css'
 
 const FACE_ASSETS = {
-  eyes: { eyes_1: eyesOneImage },
+  eyes: {
+    eyes_1: eyesOneImage,
+    eyes_2: eyesTwoImage,
+    eyes_3: eyesThreeImage,
+    eyes_4: eyesFourImage,
+    eyes_5: eyesFiveImage,
+  },
   hair: {
     hair_1: hairOneImage,
     hair_2: hairTwoImage,

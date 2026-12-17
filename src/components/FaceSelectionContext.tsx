@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 
 export type FaceSelection = {
-  eyes: 'eyes_1'
+  eyes: 'eyes_1' | 'eyes_2' | 'eyes_3' | 'eyes_4' | 'eyes_5'
   hair: 'hair_1' | 'hair_2' | 'hair_3' | 'hair_4' | 'hair_5' | 'hair_6' | 'hair_7'
   bow: 'bow_1' | 'bow_2' | 'bow_3' | 'bow_4' | 'bow_5' | 'bow_6' | 'bow_7'
 }

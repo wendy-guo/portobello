@@ -6,6 +6,11 @@ import bowFourImage from '../assets/face/bow_4.png'
 import bowFiveImage from '../assets/face/bow_5.png'
 import bowSixImage from '../assets/face/bow_6.png'
 import bowSevenImage from '../assets/face/bow_7.png'
+import eyesOneImage from '../assets/face/eyes_1.png'
+import eyesTwoImage from '../assets/face/eyes_2.png'
+import eyesThreeImage from '../assets/face/eyes_3.png'
+import eyesFourImage from '../assets/face/eyes_4.png'
+import eyesFiveImage from '../assets/face/eyes_5.png'
 import hairOneImage from '../assets/face/hair_1.png'
 import hairTwoImage from '../assets/face/hair_2.png'
 import hairThreeImage from '../assets/face/hair_3.png'
@@ -51,6 +56,14 @@ const HAIR_OPTIONS: ImageOption<FaceSelection['hair']>[] = [
   { id: 'hair_7', image: hairSevenImage },
 ]
 
+const EYES_OPTIONS: ImageOption<FaceSelection['eyes']>[] = [
+  { id: 'eyes_1', image: eyesOneImage },
+  { id: 'eyes_2', image: eyesTwoImage },
+  { id: 'eyes_3', image: eyesThreeImage },
+  { id: 'eyes_4', image: eyesFourImage },
+  { id: 'eyes_5', image: eyesFiveImage },
+]
+
 function ImageOptions<T extends string>({
   options,
   selected,
@@ -80,13 +93,14 @@ function ImageOptions<T extends string>({
 
 export function MirrorMirrorWindow({ origin, zIndex, onActivate, onClose }: MirrorMirrorWindowProps) {
   const { selection, setSelection } = useFaceSelection()
-  const [activeTab, setActiveTab] = useState<'bow' | 'hair'>('bow')
+  const [activeTab, setActiveTab] = useState<'bow' | 'hair' | 'eyes'>('bow')
   const [draftBow, setDraftBow] = useState(selection.bow)
   const [draftHair, setDraftHair] = useState(selection.hair)
+  const [draftEyes, setDraftEyes] = useState(selection.eyes)
   const [closeRequested, setCloseRequested] = useState(false)
 
   function applySelection() {
-    setSelection((current) => ({ ...current, bow: draftBow, hair: draftHair }))
+    setSelection((current) => ({ ...current, bow: draftBow, hair: draftHair, eyes: draftEyes }))
     setCloseRequested(true)
   }
 
@@ -94,10 +108,14 @@ export function MirrorMirrorWindow({ origin, zIndex, onActivate, onClose }: Mirr
     <Window
       content={(
         <div className="mirror-mirror-window__content">
-          {activeTab === 'bow' ? (
+          {activeTab === 'bow' && (
             <ImageOptions options={BOW_OPTIONS} selected={draftBow} category="Bow" onSelect={setDraftBow} />
-          ) : (
+          )}
+          {activeTab === 'hair' && (
             <ImageOptions options={HAIR_OPTIONS} selected={draftHair} category="Hair" onSelect={setDraftHair} />
+          )}
+          {activeTab === 'eyes' && (
+            <ImageOptions options={EYES_OPTIONS} selected={draftEyes} category="Eyes" onSelect={setDraftEyes} />
           )}
           <button
             className="mirror-mirror-window__okay-button"
@@ -119,10 +137,11 @@ export function MirrorMirrorWindow({ origin, zIndex, onActivate, onClose }: Mirr
       tabs={[
         { id: 'bow', label: 'bow' },
         { id: 'hair', label: 'hair' },
+        { id: 'eyes', label: 'eyes' },
       ]}
       activeTab={activeTab}
       onTabChange={(tabId) => {
-        if (tabId === 'bow' || tabId === 'hair') setActiveTab(tabId)
+        if (tabId === 'bow' || tabId === 'hair' || tabId === 'eyes') setActiveTab(tabId)
       }}
       onClose={onClose}
     />
