@@ -1,0 +1,40 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 32px));
+  color: #222;
+}
+
+.window__top-bar,
+.window__content {
+  border: 2px solid;
+  border-color: var(--window-highlight) var(--window-lowlight)
+    var(--window-lowlight) var(--window-highlight);
+}
+
+.window__top-bar {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 2px 4px;
+}
+
+.window__close {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--window-lowlight);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.window__content {
+  min-height: 120px;
+}
