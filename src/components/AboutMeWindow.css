@@ -1,10 +1,11 @@
 .about-me-window__content {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 20px;
   padding: 20px;
 }
 
 .about-me-window__content p {
   margin: 0;
+  text-align: left;
 }
