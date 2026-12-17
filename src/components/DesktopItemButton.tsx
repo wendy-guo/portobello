@@ -83,7 +83,7 @@ export function DesktopItemButton({
 
   return (
     <button
-      className={`desktop-item desktop-item--${app.id}${selected ? ' is-selected' : ''}`}
+      className={`desktop-item${selected ? ' is-selected' : ''}`}
       type="button"
       style={{ left: `${position.x * 100}%`, top: `${position.y * 100}%` }}
       onPointerDown={handlePointerDown}
