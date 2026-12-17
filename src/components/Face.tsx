@@ -1,36 +1,26 @@
-import { useState } from 'react'
 import baseImage from '../assets/face/base.png'
 import eyesOneImage from '../assets/face/eyes_1.png'
 import hairOneImage from '../assets/face/hair_1.png'
 import bowOneImage from '../assets/face/bow_1.png'
+import bowTwoImage from '../assets/face/bow_2.png'
+import bowThreeImage from '../assets/face/bow_3.png'
+import { useFaceSelection } from './FaceSelectionContext'
 import './Face.css'
 
 const FACE_ASSETS = {
   eyes: { eyes_1: eyesOneImage },
   hair: { hair_1: hairOneImage },
-  bow: { bow_1: bowOneImage },
-}
-
-type FaceSelection = {
-  eyes: keyof typeof FACE_ASSETS.eyes
-  hair: keyof typeof FACE_ASSETS.hair
-  bow: keyof typeof FACE_ASSETS.bow
-}
-
-const INITIAL_FACE_SELECTION: FaceSelection = {
-  eyes: 'eyes_1',
-  hair: 'hair_1',
-  bow: 'bow_1',
+  bow: { bow_1: bowOneImage, bow_2: bowTwoImage, bow_3: bowThreeImage },
 }
 
 export function Face() {
-  const [selection] = useState(INITIAL_FACE_SELECTION)
+  const { selection } = useFaceSelection()
 
   return (
     <div
       className="face"
       role="img"
-      aria-label="Pixel art face"
+      aria-label="wendy's avatar"
       data-eyes={selection.eyes}
       data-hair={selection.hair}
       data-bow={selection.bow}

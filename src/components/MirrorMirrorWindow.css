@@ -1,0 +1,18 @@
+.mirror-mirror-window__content {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+}
+
+.mirror-mirror-window__bow-button {
+  padding: 6px 10px;
+  border: 1px solid #e4689a;
+  background: #fff8fb;
+  color: #4a2438;
+  cursor: pointer;
+}
+
+.mirror-mirror-window__bow-button[aria-pressed='true'] {
+  background: #e4689a;
+  color: #fff;
+}

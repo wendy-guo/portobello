@@ -15,12 +15,14 @@ export const DESKTOP_ITEMS: AppShortcut[] = [
   { id: 'resume', label: 'resume.pdf', icon: fileIcon },
   { id: 'crossword', label: 'crossword', icon: mailIcon },
   { id: 'about-me', label: 'about me', icon: Face },
+  { id: 'mirror-mirror', label: 'mirror mirror', icon: Face },
 ]
 
 export const INITIAL_DESKTOP_POSITIONS: Record<string, DesktopPosition> = {
   resume: { x: 0.389, y: 0.409 },
   crossword: { x: 0.474, y: 0.484 },
   'about-me': { x: 0.451, y: 0.281 },
+  'mirror-mirror': { x: 0.56, y: 0.36 },
 }
 
 export const ABOUT_ME_WINDOW_COLORS = {
