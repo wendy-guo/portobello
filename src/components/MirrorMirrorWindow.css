@@ -20,8 +20,8 @@
 }
 
 .mirror-mirror-window__bow-button[aria-pressed='true'] {
-  border-color: rgb(255 255 255 / 85%);
-  background: rgb(255 255 255 / 55%);
+  border-color: rgb(0 0 0 / 30%);
+  background: rgb(0 0 0 / 30%);
 }
 
 .mirror-mirror-window__bow-image {
