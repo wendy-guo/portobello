@@ -12,16 +12,23 @@ type FaceSelectionContextValue = {
   setSelection: Dispatch<SetStateAction<FaceSelection>>
 }
 
-const INITIAL_FACE_SELECTION: FaceSelection = {
-  eyes: 'eyes_1',
-  hair: 'hair_1',
-  bow: 'bow_1',
+function randomKey<T extends Record<string, string>>(assets: T): keyof T {
+  const keys = Object.keys(assets) as (keyof T)[]
+  return keys[Math.floor(Math.random() * keys.length)]
+}
+
+function createRandomFaceSelection(): FaceSelection {
+  return {
+    eyes: randomKey(FACE_EYE_IMAGES),
+    hair: randomKey(FACE_HAIR_IMAGES),
+    bow: randomKey(FACE_BOW_IMAGES),
+  }
 }
 
 const FaceSelectionContext = createContext<FaceSelectionContextValue | null>(null)
 
 export function FaceSelectionProvider({ children }: { children: ReactNode }) {
-  const [selection, setSelection] = useState(INITIAL_FACE_SELECTION)
+  const [selection, setSelection] = useState(createRandomFaceSelection)
 
   useEffect(() => {
     let cancelled = false
