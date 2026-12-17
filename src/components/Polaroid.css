@@ -19,7 +19,10 @@
   background: #ccc;
 }
 
-.polaroid__image .face { width: 100%; height: 100%; }
+.polaroid__image .face {
+  width: calc(100% - 5px);
+  height: calc(100% - 5px);
+}
 
 @media (max-width: 480px) {
   .polaroid {
