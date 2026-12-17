@@ -10,6 +10,10 @@ import hairSevenImage from '../assets/face/hair_7.png'
 import bowOneImage from '../assets/face/bow_1.png'
 import bowTwoImage from '../assets/face/bow_2.png'
 import bowThreeImage from '../assets/face/bow_3.png'
+import bowFourImage from '../assets/face/bow_4.png'
+import bowFiveImage from '../assets/face/bow_5.png'
+import bowSixImage from '../assets/face/bow_6.png'
+import bowSevenImage from '../assets/face/bow_7.png'
 import { useFaceSelection } from './FaceSelectionContext'
 import './Face.css'
 
@@ -24,7 +28,15 @@ const FACE_ASSETS = {
     hair_6: hairSixImage,
     hair_7: hairSevenImage,
   },
-  bow: { bow_1: bowOneImage, bow_2: bowTwoImage, bow_3: bowThreeImage },
+  bow: {
+    bow_1: bowOneImage,
+    bow_2: bowTwoImage,
+    bow_3: bowThreeImage,
+    bow_4: bowFourImage,
+    bow_5: bowFiveImage,
+    bow_6: bowSixImage,
+    bow_7: bowSevenImage,
+  },
 }
 
 export function Face() {

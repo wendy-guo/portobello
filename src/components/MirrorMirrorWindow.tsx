@@ -2,6 +2,10 @@ import { useState } from 'react'
 import bowOneImage from '../assets/face/bow_1.png'
 import bowTwoImage from '../assets/face/bow_2.png'
 import bowThreeImage from '../assets/face/bow_3.png'
+import bowFourImage from '../assets/face/bow_4.png'
+import bowFiveImage from '../assets/face/bow_5.png'
+import bowSixImage from '../assets/face/bow_6.png'
+import bowSevenImage from '../assets/face/bow_7.png'
 import hairOneImage from '../assets/face/hair_1.png'
 import hairTwoImage from '../assets/face/hair_2.png'
 import hairThreeImage from '../assets/face/hair_3.png'
@@ -31,6 +35,10 @@ const BOW_OPTIONS: ImageOption<FaceSelection['bow']>[] = [
   { id: 'bow_1', image: bowOneImage },
   { id: 'bow_2', image: bowTwoImage },
   { id: 'bow_3', image: bowThreeImage },
+  { id: 'bow_4', image: bowFourImage },
+  { id: 'bow_5', image: bowFiveImage },
+  { id: 'bow_6', image: bowSixImage },
+  { id: 'bow_7', image: bowSevenImage },
 ]
 
 const HAIR_OPTIONS: ImageOption<FaceSelection['hair']>[] = [
